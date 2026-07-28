@@ -51,9 +51,25 @@ wget -O install_panel.sh https://download.bt.cn/install/install_panel.sh && sudo
  外网ipv4面板地址: https://59.110.6.67:23047/8862dd5c
  内网面板地址:     https://172.21.1.28:23047/8862dd5c
  username: jwf6acea
- password: d87c75d6
+ password: 
+ 
+-- 上传代码
+宝塔面板 终端  
+1. 生成密钥 ssh-keygen
+2. 添加密钥到github
+3. 宝塔-文件  /www/wwwroot/ 目录 -> 终端 克隆
+ git clone git@github.com:zhuoEr2015/express-api.git
+宝塔面板-数据库 密码 替换 config 中数据库密码
+-- 创建数据库
+npx sequelize-cli db:create --charset utf8mb4 --collate utf8mb4_general_ci --env production
 
-```
+-- 运行迁移，自动建表
+npx sequelize-cli db:migrate --env production
+
+-- 运行种子文件
+npx sequelize-cli db:seed:all --env production
 -- 安装nginx
 -- MySql
+库
+
 -- node.js
