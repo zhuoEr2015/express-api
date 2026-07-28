@@ -33,3 +33,27 @@ npm run start
 admin
 123123
 ```
+
+# 云服务操作
+-- 更新软件包
+```
+apt update
+```
+-- 安装软件包
+```
+apt upgrade -y
+```a
+-- 安装宝塔面板
+```
+# www.bt.cn
+wget -O install_panel.sh https://download.bt.cn/install/install_panel.sh && sudo bash install_panel.sh ed8484bec
+ 【云服务器】请在安全组放行 23047 端口
+ 外网ipv4面板地址: https://59.110.6.67:23047/8862dd5c
+ 内网面板地址:     https://172.21.1.28:23047/8862dd5c
+ username: jwf6acea
+ password: d87c75d6
+
+```
+-- 安装nginx
+-- MySql
+-- node.js
