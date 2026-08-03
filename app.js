@@ -24,6 +24,7 @@ var settingsRouter = require('./routes/settings')
 var authRouter = require('./routes/auth')
 var likesRouter = require('./routes/likes')
 var searchRouter = require('./routes/search')
+var uploadsRouter = require('./routes/uploads')
 
 // admin 后台路由
 let adminArticleRouter = require('./routes/admin/articles')
@@ -61,6 +62,7 @@ app.use('/settings', settingsRouter)
 app.use('/auth', authRouter)
 app.use('/likes', userAuth,likesRouter)
 app.use('/search', searchRouter)
+app.use('/uploads',userAuth, uploadsRouter)
 
 
 

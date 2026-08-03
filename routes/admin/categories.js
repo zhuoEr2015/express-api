@@ -6,6 +6,8 @@ const { Op, where } = require('sequelize')
 const { success, failure } = require('../../utils/responses')
 const { NotFoundError } = require('../../utils/errors')
 
+const { Conflict } = require('http-errors')
+
 /* GET home page. */
 router.get('/', async function (req, res, next) {
   try {
@@ -68,8 +70,9 @@ router.delete('/:id', async function (req, res, next) {
         categoryId: req.params.id,
       },
     })
+    console.log('count', count)
     if(count > 0){
-      throw new Error('该分类下有课程，无法删除')
+      throw new Conflict('该分类下有课程，无法删除')
     }
     await categories.destroy()
     success(res, '删除分类成功')

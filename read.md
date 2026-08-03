@@ -207,3 +207,22 @@ npm i moment
 npm i cors
 ```
 # 项目部署
+
+
+# http-errors 
+```
+npm i http-errors -d
+```
+# Multer 文件上传
+``` 
+npm i ali-oss multer multer-aliyun-oss
+
+```
+# oss 对象存储
+```
+
+ALIYUN_ACCESS_KEY_ID = ''
+ALIYUN_ACCESS_KEY_SECRET = ''
+ALIYUN_BUCKET = ''
+ALIYUN_REGION = ''
+```
