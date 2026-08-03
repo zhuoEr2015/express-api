@@ -51,7 +51,7 @@ wget -O install_panel.sh https://download.bt.cn/install/install_panel.sh && sudo
  外网ipv4面板地址: https://59.110.6.67:23047/8862dd5c
  内网面板地址:     https://172.21.1.28:23047/8862dd5c
  username: jwf6acea
- password: 
+ password: d87c75d6
  
 -- 上传代码
 宝塔面板 终端  
@@ -66,10 +66,11 @@ npx sequelize-cli db:create --charset utf8mb4 --collate utf8mb4_general_ci --env
 -- 运行迁移，自动建表
 npx sequelize-cli db:migrate --env production
 
--- 运行种子文件
+-- 运行种子文件,初始数据
 npx sequelize-cli db:seed:all --env production
 -- 安装nginx
 -- MySql
-库
-
 -- node.js
+库
+# PM2 部署项目
+

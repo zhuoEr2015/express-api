@@ -42,7 +42,7 @@ router.get('/', async (req, res, next) => {
       order: [['id', 'desc']],
       limit: 10,
     })
-    success(res, '获取首页数据成功', {
+    success(res, '恭喜🎉！获取首页数据成功', {
       recommendedCourses,
       likesCourses,
       introductoryCourses,
