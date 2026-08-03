@@ -18,16 +18,15 @@ router.get('/', async function (req, res, next) {
     const offset = (currentPage - 1) * pageSize
 
     const condition = {
+      where: {},
       order: [['id', 'desc']], // id 降序排列
       limit: pageSize,
       offset,
     }
     if (query.title) {
       // 模糊查询
-      condition.where = {
-        title: {
-          [Op.like]: `%${query.title}%`,
-        },
+      condition.where.title = {
+        [Op.like]: `%${query.title}%`,
       }
     }
     // const articles = await Article.findAll(condition)

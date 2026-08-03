@@ -1,7 +1,7 @@
 var express = require('express')
 var router = express.Router()
 // 引入模型
-const { Course,Category,User,Chapter } = require('../../models')
+const { Course, Category, User, Chapter } = require('../../models')
 const { Op } = require('sequelize')
 const { success, failure } = require('../../utils/responses')
 const { NotFoundError } = require('../../utils/errors')
@@ -18,49 +18,40 @@ router.get('/', async function (req, res, next) {
     const offset = (currentPage - 1) * pageSize
 
     const condition = {
-      ...await getCondition(),
+      ...(await getCondition()),
+      where: {},
       order: [['id', 'desc']], // id 降序排列
       limit: pageSize,
       offset,
     }
     if (query.categoryId) {
       // 模糊查询
-      condition.where = {
-        categoryId: {
-          [Op.eq]: query.categoryId,
-        },
+      condition.where.categoryId = {
+        [Op.eq]: query.categoryId,
       }
     }
     if (query.userId) {
       // 模糊查询
-      condition.where = {
-        userId: {
-          [Op.eq]: query.userId,
-        },
+      condition.where.userId = {
+        [Op.eq]: query.userId,
       }
     }
     if (query.name) {
       // 模糊查询
-      condition.where = {
-        name: {
-          [Op.like]: `%${query.name}%`,
-        },
+      condition.where.name = {
+        [Op.like]: `%${query.name}%`,
       }
     }
     if (query.recommended) {
       // 模糊查询
-      condition.where = {
-        recommended: {
-          [Op.eq]: query.recommended === 'true',
-        },
+      condition.where.recommended = {
+        [Op.eq]: query.recommended === 'true',
       }
     }
     if (query.introductory) {
       // 模糊查询
-      condition.where = {
-        introductory: {
-          [Op.eq]: query.introductory === 'true',
-        },
+      condition.where.introductory = {
+        [Op.eq]: query.introductory === 'true',
       }
     }
     // const cursors = await Course.findAll(condition)
@@ -85,7 +76,7 @@ router.get('/:id', async function (req, res, next) {
 // 创建课程
 router.post('/', async function (req, res, next) {
   try {
-    debugger;
+    debugger
     const body = filterBody(req.body)
     body.userId = req.user.id
     const cursor = await Course.create(body)
@@ -103,7 +94,7 @@ router.delete('/:id', async function (req, res, next) {
         courseId: req.params.id,
       },
     })
-    if(count > 0){
+    if (count > 0) {
       throw new Error('该课程下有章节，无法删除')
     }
     await cursor.destroy()
@@ -131,7 +122,7 @@ async function getCursor(req) {
   console.log('id', id)
   // 查询条件
   const condition = await getCondition()
-  const cursor = await Course.findByPk(id,condition)
+  const cursor = await Course.findByPk(id, condition)
   console.log('cursor', cursor)
 
   if (!cursor) {
@@ -145,8 +136,8 @@ async function getCursor(req) {
 
 async function getCondition() {
   return {
-    attributes:{exclude:['Category','User']},
-    include: [ 
+    attributes: { exclude: ['Category', 'User'] },
+    include: [
       {
         model: Category,
         attributes: ['id', 'name'], //显示的关联信息
@@ -157,7 +148,7 @@ async function getCondition() {
         attributes: ['id', 'username', 'nickname'],
         as: 'user',
       },
-    ]
+    ],
   }
 }
 /**

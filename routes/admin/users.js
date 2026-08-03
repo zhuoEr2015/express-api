@@ -18,40 +18,33 @@ router.get('/', async function (req, res, next) {
     const offset = (currentPage - 1) * pageSize
 
     const condition = {
+      where: {},
       order: [['id', 'desc']], // id 降序排列
       limit: pageSize,
       offset,
     }
     if (query.email) {
       // 模糊查询
-      condition.where = {
-        email: {
-          [Op.eq]: query.email,
-        },
+      condition.where.email = {
+        [Op.eq]: query.email,
       }
     }
     if (query.username) {
       // 模糊查询
-      condition.where = {
-        username: {
-          [Op.eq]: query.username,
-        },
+      condition.where.username = {
+        [Op.eq]: query.username,
       }
     }
     if (query.nickname) {
       // 模糊查询
-      condition.where = {
-        nickname: {
-          [Op.like]: `%${query.nickname}%`,
-        },
+      condition.where.nickname = {
+        [Op.like]: `%${query.nickname}%`,
       }
     }
     if (query.role) {
       // 模糊查询
-      condition.where = {
-        role: {
-          [Op.eq]: query.role,
-        },
+      condition.where.role = {
+        [Op.eq]: query.role,
       }
     }
     // const users = await User.findAll(condition)
@@ -64,6 +57,18 @@ router.get('/', async function (req, res, next) {
     failure(res, error)
   }
 })
+/**
+ * 当前登录用户详情
+ */
+router.get('/me', async function (req, res, next) {
+  try {
+    const user = req.user
+    success(res, '获取当前登录用户详情成功', { user })
+  } catch (error) {
+    failure(res, error)
+  }
+})
+
 // 通过id 获取用户详情
 router.get('/:id', async function (req, res, next) {
   try {

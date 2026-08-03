@@ -73,4 +73,6 @@ npx sequelize-cli db:seed:all --env production
 -- node.js
 库
 # PM2 部署项目
+-- 自定义启动命令
+pm2 start ./bin/www
 

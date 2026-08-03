@@ -5,19 +5,20 @@ const jwt = require('jsonwebtoken')
 
 module.exports = async (req, res, next) => {
   try {
-    // 判断token是否存在
-    const token = req.headers.token
-    console.log(1111,token)
+    // 判断token是否存在，兼容 Authorization 和 token 两种 header
+    const authHeader = req.headers.authorization
+    const customToken = req.headers.token
+    const token = authHeader
+      ? (authHeader.startsWith('Bearer ') ? authHeader.slice(7) : authHeader)
+      : customToken
     if (!token) {
       throw new UnauthorizedError('请登录,当前接口需要认证')
     }
-    // const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : authHeader
     // 验证token
     const decoded = jwt.verify(token, process.env.JWT_SECRET)
     const { userId } = decoded
     // 获取用户信息
     const user = await User.findByPk(userId)
-    console.log(2222,user)
     if (!user) {
       throw new UnauthorizedError('用户不存在')
     }

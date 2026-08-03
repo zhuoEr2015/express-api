@@ -2,7 +2,7 @@ var express = require('express')
 var router = express.Router()
 // 引入模型
 const { Category,Course } = require('../../models')
-const { Op } = require('sequelize')
+const { Op, where } = require('sequelize')
 const { success, failure } = require('../../utils/responses')
 const { NotFoundError } = require('../../utils/errors')
 
@@ -18,16 +18,15 @@ router.get('/', async function (req, res, next) {
     const offset = (currentPage - 1) * pageSize
 
     const condition = {
+      where:{},
       order: [['rank','asc'],['id', 'asc']], // id 
       limit: pageSize,
       offset,
     }
     if (query.name) {
       // 模糊查询
-      condition.where = {
-        name: {
-          [Op.like]: `%${query.name}%`,
-        },
+      condition.where.name = {
+        [Op.like]: `%${query.name}%`,
       }
     }
     // const categories = await Category.findAll(condition)

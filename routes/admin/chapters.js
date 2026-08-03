@@ -17,11 +17,12 @@ router.get('/', async function (req, res, next) {
     //  offset
     const offset = (currentPage - 1) * pageSize
 
-   if(!query.courseId){
-    throw new NotFoundError(`ID:${query.courseId} 课程不存在`)
-   }
+    if (!query.courseId) {
+      throw new NotFoundError(`ID:${query.courseId} 课程不存在`)
+    }
     const condition = {
       ...(await getCondition()),
+      where: {},
       order: [
         ['rank', 'ASC'],
         ['id', 'ASC'],
@@ -29,16 +30,12 @@ router.get('/', async function (req, res, next) {
       limit: pageSize,
       offset,
     }
-    condition.where = {
-      courseId: {
-        [Op.eq]: query.courseId,
-      },
+    condition.where.courseId = {
+      [Op.eq]: query.courseId,
     }
     if (query.title) {
-      condition.where = {
-        title: {
-          [Op.like]: `%${query.title}`,
-        },
+      condition.where.title = {
+        [Op.like]: `%${query.title}`,
       }
     }
     // const chapters = await Chapter.findAll(condition)
@@ -65,6 +62,12 @@ router.post('/', async function (req, res, next) {
   try {
     const body = filterBody(req.body)
     const chapter = await Chapter.create(body)
+    // 章节创建成功后，更新课程的章节数
+    await Course.increment('chapterCount', {
+      where: {
+        id: chapter.courseId,
+      },
+    })
     success(res, '创建章节成功', { chapter }, 201)
   } catch (error) {
     failure(res, error)
@@ -75,6 +78,12 @@ router.delete('/:id', async function (req, res, next) {
   try {
     const chapter = await getChapter(req)
     await chapter.destroy()
+    // 删除章节成功后，更新课程的章节数
+    await Course.decrement('chapterCount', {
+      where: {
+        id: chapter.courseId,
+      },
+    })
     success(res, '删除章节成功')
   } catch (error) {
     failure(res, error)
